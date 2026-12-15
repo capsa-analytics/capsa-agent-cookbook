@@ -47,6 +47,15 @@ property, a selected set, or a filtered property book.
   today" triage queue over the caller's property book: health severity,
   then contract value at stake.
 
+## Visit-note follow-ups
+
+Use `capsa_query_crew_visit_notes` for ticket summaries and
+`capsa_query_visit_note_followups` for job-level action status and evidence.
+With Manage visit-note follow-ups permission, review one action with
+`capsa_prepare_visit_note_action` and confirm it with `capsa_save_visit_note_action`.
+Aspire creation needs the relevant task or issue grant. See the
+[visit-note skill](../../skills/visit-note-followups/SKILL.md) for matching existing Activities.
+
 ## Filter dimensions
 
 Enumerable via `capsa_list_property_context_filter_options` — resolve names to

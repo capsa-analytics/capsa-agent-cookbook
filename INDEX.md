@@ -14,6 +14,7 @@ filter values come from live Capsa tools, not this index.
 | --- | --- |
 | New to Capsa or uncertain about approval and completion rules | [Orientation](skills/capsa-orientation/SKILL.md) |
 | Draft and send proposal follow-ups | [Proposal follow-up batch](skills/proposal-followup-batch/SKILL.md) |
+| Review crew visit follow-ups against open activities | [Visit-note follow-ups](skills/visit-note-followups/SKILL.md) |
 | Draft notices for sensitive upcoming visits | [Sensitive visit notice](skills/sensitive-visit-notice/SKILL.md) |
 | Rank a renewal book | [Renewal portfolio triage](skills/renewal-portfolio-triage/SKILL.md) |
 | Review one renewal in depth | [Renewal deep dive](skills/renewal-deep-dive/SKILL.md) |

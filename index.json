@@ -35,6 +35,13 @@
       "description": "Clear a batch of outstanding proposal follow-ups: draft per contact, review, send via a connected email provider, mark done only on send evidence."
     },
     {
+      "name": "visit-note-followups",
+      "type": "workflow",
+      "capability": "property_context",
+      "path": "skills/visit-note-followups/SKILL.md",
+      "description": "Compare AI visit follow-ups with open Aspire tasks and issues, then review and confirm a link, creation, resolution or dismissal."
+    },
+    {
       "name": "sensitive-visit-notice",
       "type": "workflow",
       "capability": "upcoming_visits",
