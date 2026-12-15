@@ -26,11 +26,14 @@ ownership to properties. Any teammate may own a relevant activity.
 ## Workflow
 
 1. Call `capsa_query_visit_note_followups` with the scope and optional
-   `start_date`, `end_date`, `include_stale`. Follow every page before saving.
+   `start_date`, `end_date`, `include_stale`. Follow `page.next_cursor` by
+   passing it as `cursor` with the same filters. Read all pages before saving.
+   If the visible follow-ups change, discard the partial list and restart from
+   the first page. Recheck the chosen follow-up before proposing a change.
    The default statuses are `open` and `needs_review`. For already tracked
    actions use `task_created` (covers issues too) and `note_created`. Check
    `resolved` and `dismissed` when a concern appears to have returned.
-2. Group by property and follow-up ID. Read the latest visit, running summary
+2. Group by property, job and follow-up ID. Read the latest visit, running summary
    and dated timeline. Use `capsa_query_crew_visit_notes` for ticket evidence
    and original note IDs. Multiple work tickets can support one action.
    A completed work ticket alone cannot prove the concern was fixed.
