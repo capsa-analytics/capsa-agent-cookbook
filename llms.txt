@@ -14,6 +14,7 @@ Read the [small routing index](https://github.com/capsa-analytics/capsa-agent-co
 ## Skills
 
 - [proposal-followup-batch](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/proposal-followup-batch/SKILL.md): Clear a batch of outstanding proposal follow-ups — draft per contact, review, send via a connected email provider, review the completion with Capsa and mark done only on send evidence.
+- [visit-note-followups](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/visit-note-followups/SKILL.md): Compare AI visit follow-ups with open Capsa and Aspire tasks and issues, then review and confirm a link, creation, resolution or dismissal.
 - [sensitive-visit-notice](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/sensitive-visit-notice/SKILL.md): Draft customer pre-notices for upcoming visits flagged sensitive (e.g. chemical application); the user approves each before sending.
 - [renewal-portfolio-triage](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/renewal-portfolio-triage/SKILL.md): Pull the renewal book for a scope, tier it with explainable rules, and present a ranked worklist the user prunes before any deep dive.
 - [renewal-deep-dive](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/renewal-deep-dive/SKILL.md): Build a renewal recommendation for one property — price/hours/terms options with cited evidence; the agent proposes, the user decides.
