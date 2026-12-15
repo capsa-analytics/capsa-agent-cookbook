@@ -71,7 +71,7 @@ the approval loop:
 - **[proposal-followup-batch](skills/proposal-followup-batch/)** — clear a batch of
   outstanding proposal follow-ups: draft per contact from Capsa context, review,
   send through a connected email provider, and mark done only after send evidence.
-- **[visit-note-followups](skills/visit-note-followups/)** — Compare AI visit follow-ups with open Aspire tasks and issues, then review and confirm a link, creation, resolution or dismissal.
+- **[visit-note-followups](skills/visit-note-followups/)** — Compare AI visit follow-ups with open Capsa and Aspire tasks and issues, then review and confirm a link, creation, resolution or dismissal.
 - **[sensitive-visit-notice](skills/sensitive-visit-notice/)** — surface upcoming
   visits flagged sensitive (e.g. chemical application) by division and service
   type, draft customer pre-notices for review, send only after per-visit approval.
@@ -282,6 +282,7 @@ Property context & name resolution:
   pull compact context for a property, a filtered property book, or
   one-property detail.
 - `capsa_query_crew_visit_notes` — AI visit summaries for work tickets.
+- `capsa_query_tasks_and_issues` — search visible tasks and issues across Capsa and Aspire. Filter by assignee to see your own work.
 - `capsa_query_visit_note_followups` — current job-level follow-up decisions and evidence.
 - `capsa_prepare_visit_note_action` and `capsa_save_visit_note_action` — review and confirm a link, creation, resolution or dismissal.
 - `capsa_query_property_book` — a lean, sortable, paginated summary row per

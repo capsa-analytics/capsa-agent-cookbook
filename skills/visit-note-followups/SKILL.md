@@ -1,6 +1,6 @@
 ---
 name: visit-note-followups
-description: Review AI crew visit follow-ups against open Aspire Activities on the same property. Recommend linking a task or issue, creating one, resolving the follow-up, or dismissing it. Save only confirmed decisions.
+description: Review AI crew visit follow-ups against open Capsa and Aspire tasks and issues on the same property. Recommend linking a task or issue, creating one, resolving the follow-up, or dismissing it. Save only confirmed decisions.
 ---
 
 # Review visit-note follow-ups
@@ -11,7 +11,7 @@ the workflow. Read Configuration first.
 
 ## Required connected apps
 
-Use Capsa Property Context and Aspire Records with access to Activities.
+Use Capsa Property Context. Linking an Aspire activity requires access to that activity in Aspire Records.
 Check available tools and fields on this connection. **Manage visit-note
 follow-ups** allows confirmed changes. Creating an Aspire Task or Issue needs
 its own permission. A resolution note also needs permission to save property notes.
@@ -34,28 +34,22 @@ ownership to properties. Any teammate may own a relevant activity.
    and dated timeline. Use `capsa_query_crew_visit_notes` for ticket evidence
    and original note IDs. Multiple work tickets can support one action.
    A completed work ticket alone cannot prove the concern was fixed.
-3. Look up open **Activities** once per property, across assignees and without
-   the visit date filter. Use `capsa_find_aspire_records` with the following
-   example, substituting the property ID and using permitted fields.
+3. Call `capsa_query_tasks_and_issues` once per property or batch of properties.
+   Check all assignees and all dates. Earlier work can still cover the same concern.
+   Replace the property IDs in this example with the IDs from step 1.
 
    ```json
    {
-     "resource": "Activities",
-     "purpose": "Check open tasks and issues for this property's visit follow-ups",
-     "fields": ["ActivityID", "PropertyID", "ActivityType", "Subject", "Status", "CompleteDate", "OpportunityID", "WorkTicketID"],
-     "filters": [
-       {"field": "PropertyID", "operator": "equals", "value": 42},
-       {"field": "ActivityType", "operator": "in", "values": ["Task", "Issue"]},
-       {"field": "CompleteDate", "operator": "is_null"}
-     ],
-     "page_size": 50
+     "filters": {"property_ids": [42, 73], "statuses": ["open"]},
+     "limit": 50
    }
    ```
 
-   Follow all pages. Exclude Completed status even with an empty completion
-   date. Inspect notes, assignment and due date where available. Keep an
-   uncertain status for human review. Work tickets document field work.
-   Tasks and issues are Activities.
+   Report the distinct total first. Follow `next_cursor` with the same filters
+   and group results by property ID. Check coverage and warnings. A missing feed
+   or restricted view can hide existing work. If coverage is incomplete, leave
+   any unmatched follow-up open. Canceled and unknown statuses do not count as
+   open. Use permitted Aspire Activities for more detail when needed.
 4. Compare the requested action, asset, location and dates. A job or ticket
    match strengthens the case. Similar wording alone is weak evidence.
    Check later visits or completed activities for explicit evidence of the
@@ -63,18 +57,23 @@ ownership to properties. Any teammate may own a relevant activity.
 
    | Evidence | Recommendation |
    | --- | --- |
-   | Same open task or issue | Link its activity ID. Explain what matches and show owner and due date if known. |
+   | Same open task or issue | Recommend linking the existing item. Explain what matches and show owner and due date if known. |
    | Untracked problem needing investigation or correction | Create an issue under company policy. |
    | Untracked, specific next step | Create a task with an owner and due date. |
    | Later evidence confirms completion or the person confirms it | Resolve the Capsa follow-up. Flag any open Aspire activity separately. |
    | Invalid suggestion or explicitly out of scope | Dismiss with the person's reason. |
    | Multiple candidates, missing access or conflicting evidence | Leave open. Show the conflict and ask for the missing decision. |
 
-5. Present the property, job, dated evidence, candidate activity IDs,
+5. Present the property, job, dated evidence, candidate task or issue IDs,
    recommendation and any uncertainty. Use `capsa_prepare_visit_note_action`
    with the returned `property_id`, `job_number`, `follow_up_id` and one action.
-   Use `link` with `activity_id`, `dismiss` with `reason`, or `resolve` with an
-   optional authorized `resolution_note`. For `create_task` or `create_issue`,
+   For `link`, use the numeric `activity_id` from a synced Aspire match
+   (`aspire:27` gives 27). For a Capsa-only `action_item:<uuid>` use just
+   the UUID in `action_item_id`. Wait for pending sync. A check-in ID cannot
+   be used as an action item ID. If a match cannot be linked, leave it open
+   and explain why. Never recreate it.
+   Use `dismiss` with `reason` or `resolve` with an optional authorized
+   `resolution_note`. For `create_task` or `create_issue`,
    check `capsa_get_work_creation_options` and provide `record` in the shape
    of `capsa_prepare_aspire_record`. Include source evidence. Review the actual
    destination, work type, subject, people, due date and warnings with the person.

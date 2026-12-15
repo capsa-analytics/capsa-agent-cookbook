@@ -47,6 +47,14 @@ property, a selected set, or a filtered property book.
   today" triage queue over the caller's property book: health severity,
   then contract value at stake.
 
+## Tasks and issues
+
+Use `capsa_query_tasks_and_issues` with `{"filters":{"assignee":"me","statuses":["open"]}}`
+for your open assignments. Omit `assignee` to include teammates. Canceled and
+unknown items appear separately when you omit `statuses`. Report the distinct
+total before the supporting rows. Check coverage and follow `next_cursor` with
+unchanged filters. A recorded observation alone cannot establish a completed visit.
+
 ## Visit-note follow-ups
 
 Use `capsa_query_crew_visit_notes` for ticket summaries and
@@ -54,7 +62,7 @@ Use `capsa_query_crew_visit_notes` for ticket summaries and
 With Manage visit-note follow-ups permission, review one action with
 `capsa_prepare_visit_note_action` and confirm it with `capsa_save_visit_note_action`.
 Aspire creation needs the relevant task or issue grant. See the
-[visit-note skill](../../skills/visit-note-followups/SKILL.md) for matching existing Activities.
+[visit-note skill](../../skills/visit-note-followups/SKILL.md) for matching existing tasks and issues.
 
 ## Filter dimensions
 
