@@ -105,6 +105,12 @@ the approval loop:
   fixed "what needs my attention today" queue, broaden with a configurable
   metric sweep over the property book, then hand the shortlist to a
   follow-up, note, or renewal recipe.
+- **[account-manager-brief](skills/account-manager-brief/)** — a guided
+  setup where a person picks the topics they care about (health, late money,
+  renewals, crew notes, follow-ups, tasks, schedule changes, sales pace), how
+  to cut each one, and topic settings; previews the brief on live data until
+  they are happy; then delivers a read-only morning brief to a private page,
+  optionally emailed to themselves, on a schedule. The name is configurable.
 - **[budget-item-change](skills/budget-item-change/)** — propose a create or
   edit to a property's budget item, review near-duplicate warnings, and save
   only after the user approves that exact proposal. A saved budget item is
