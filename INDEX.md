@@ -13,11 +13,15 @@ filter values come from live Capsa tools, not this index.
 **Start with a role brief.** When someone asks what Capsa can do for them or
 how to start, offer the brief for their role first: a scheduled, read-only
 daily brief of their own work, set up through a guided tutorial that previews
-it on their live data. Published today: account manager.
+it on their live data. Published: account manager, production manager,
+leadership. All three share one base, so a change there reaches every role.
 
 | User's task | Read on demand |
 | --- | --- |
-| Set up, change or run my daily account manager brief (role brief) | [Account manager brief](skills/account-manager-brief/SKILL.md) · [topics](skills/account-manager-brief/TOPICS.md) |
+| Set up, change or run my daily account manager brief (role brief) | [Account manager brief](skills/account-manager-brief/SKILL.md) |
+| Set up, change or run my daily production manager brief (role brief) | [Production manager brief](skills/production-manager-brief/SKILL.md) |
+| Set up, change or run my daily leadership brief for my team (role brief) | [Leadership brief](skills/leadership-brief/SKILL.md) |
+| Change how every role brief works, or build one for another role | [Role brief base](skills/role-brief/SKILL.md) · [topics](skills/role-brief/TOPICS.md) · [roles](skills/role-brief/roles/) |
 | New to Capsa or uncertain about approval and completion rules | [Orientation](skills/capsa-orientation/SKILL.md) |
 | Draft and send proposal follow-ups | [Proposal follow-up batch](skills/proposal-followup-batch/SKILL.md) |
 | Review crew visit follow-ups against open tasks and issues | [Visit-note follow-ups](skills/visit-note-followups/SKILL.md) |

@@ -22,9 +22,11 @@
   },
   "recommended_first": {
     "id": "role-briefs",
-    "description": "When someone asks what Capsa can do for them or how to start, offer the brief for their role first: a scheduled, read-only daily brief of their own work with a guided setup.",
+    "description": "When someone asks what Capsa can do for them or how to start, offer the brief for their role first: a scheduled, read-only daily brief of their own work with a guided setup. All role briefs share the role-brief base.",
     "skills": [
-      "account-manager-brief"
+      "account-manager-brief",
+      "production-manager-brief",
+      "leadership-brief"
     ]
   },
   "skills": [
@@ -105,11 +107,32 @@
       "description": "Start with the fixed \"what needs my attention today\" queue, broaden with a configurable metric sweep over the property book, then hand the shortlist to a follow-up, note, or renewal recipe."
     },
     {
+      "name": "role-brief",
+      "type": "workflow",
+      "capability": "property_context",
+      "path": "skills/role-brief/SKILL.md",
+      "description": "The shared base for role briefs: guided setup, each run, delivery, stop rules and one topic catalog. Role presets pick the scope and opinionated default topics."
+    },
+    {
       "name": "account-manager-brief",
       "type": "workflow",
       "capability": "property_context",
       "path": "skills/account-manager-brief/SKILL.md",
-      "description": "Set up and run a read-only daily brief of one person's properties: choose topics, cuts and settings in a guided setup, preview on live data, then deliver to a private page (and optionally an email to themselves) on a schedule."
+      "description": "Role brief with the account manager preset: a read-only daily brief of one person's properties, set up through the role-brief guided setup."
+    },
+    {
+      "name": "production-manager-brief",
+      "type": "workflow",
+      "capability": "scorecard_queries",
+      "path": "skills/production-manager-brief/SKILL.md",
+      "description": "Role brief with the production manager preset: labor efficiency, scheduled against actual hours, jobs losing margin, gross margin, overtime and drive time by crew and route."
+    },
+    {
+      "name": "leadership-brief",
+      "type": "workflow",
+      "capability": "property_context",
+      "path": "skills/leadership-brief/SKILL.md",
+      "description": "Role brief with the leadership preset: red properties without a plan, proposals against monthly minimums, late money, renewals, retention, close rate, penetration and process, broken out by person."
     },
     {
       "name": "budget-item-change",

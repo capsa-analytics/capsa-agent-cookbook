@@ -29,9 +29,12 @@ Every recipe is built around three principles:
 
 Just connected Capsa? Start with the **[cookbook index](INDEX.md)** and read
 only the recipe relevant to the request. When someone asks what Capsa can do
-for them, recommend their **role brief** first: today the
-**[account manager brief](skills/account-manager-brief/)**, a scheduled,
-read-only daily brief of their own work with a guided setup. For a longer introduction, read
+for them, recommend their **role brief** first: the
+**[account manager](skills/account-manager-brief/)**,
+**[production manager](skills/production-manager-brief/)** or
+**[leadership](skills/leadership-brief/)** brief, a scheduled, read-only
+daily brief of their own work with a guided setup. All three share the
+**[role-brief](skills/role-brief/)** base. For a longer introduction, read
 **[start-here.md](start-here.md)** for example prompts and the safety rules.
 
 For first-time orientation or unclear approval rules, load the
@@ -108,12 +111,18 @@ the approval loop:
   fixed "what needs my attention today" queue, broaden with a configurable
   metric sweep over the property book, then hand the shortlist to a
   follow-up, note, or renewal recipe.
-- **[account-manager-brief](skills/account-manager-brief/)** — a guided
-  setup where a person picks the topics they care about (health, late money,
-  renewals, crew notes, follow-ups, tasks, schedule changes, sales pace), how
-  to cut each one, and topic settings; previews the brief on live data until
-  they are happy; then delivers a read-only morning brief to a private page,
-  optionally emailed to themselves, on a schedule. The name is configurable.
+- **[role-brief](skills/role-brief/)** — the shared base for role briefs:
+  guided setup, each run, delivery, stop rules and one topic catalog. A role
+  preset picks the scope and the opinionated default topics, so a fix here
+  reaches every role.
+- **[account-manager-brief](skills/account-manager-brief/)**,
+  **[production-manager-brief](skills/production-manager-brief/)**,
+  **[leadership-brief](skills/leadership-brief/)** — role entries. Each starts
+  the role-brief setup with its preset: an account manager's own properties,
+  a production manager's crews, or a leader's team broken out by person. The
+  person adjusts topics and cuts, previews on live data, then gets a
+  read-only morning brief on a private page, optionally emailed to
+  themselves, on a schedule.
 - **[budget-item-change](skills/budget-item-change/)** — propose a create or
   edit to a property's budget item, review near-duplicate warnings, and save
   only after the user approves that exact proposal. A saved budget item is
