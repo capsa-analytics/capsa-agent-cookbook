@@ -25,6 +25,8 @@ on what's enabled for your connection — if something isn't, the agent will tel
 - "Set up my account manager brief from the Capsa cookbook." A guided setup
   picks what you care about, previews the brief on your live data, then delivers
   it each morning to a private page, and optionally to your email.
+- "Set up my production manager brief from the Capsa cookbook."
+- "Set up my leadership brief for my team from the Capsa cookbook."
 
 **Proposal follow-ups**
 - "What proposal follow-ups are due this week?"
