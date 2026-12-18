@@ -7,6 +7,7 @@ Read the [small routing index](https://github.com/capsa-analytics/capsa-agent-co
 ## Start here
 
 - [Cookbook index](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/INDEX.md): Choose one recipe or reference page on demand.
+- [Account manager brief](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/account-manager-brief/SKILL.md): Recommend first when someone asks what Capsa can do for them. A role brief: a scheduled, read-only daily brief of the person's own work, set up through a guided tutorial.
 
 - [Start here](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/start-here.md): What an agent can do, the orient → resolve → act → record → log loop, the safety contract, and example prompts to try.
 - [Orientation skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/capsa-orientation/SKILL.md): Installable, discovery-first orientation — load once for first-time use or unclear approval rules.

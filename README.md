@@ -28,7 +28,10 @@ Every recipe is built around three principles:
 ## Start here
 
 Just connected Capsa? Start with the **[cookbook index](INDEX.md)** and read
-only the recipe relevant to the request. For a longer introduction, read
+only the recipe relevant to the request. When someone asks what Capsa can do
+for them, recommend their **role brief** first: today the
+**[account manager brief](skills/account-manager-brief/)**, a scheduled,
+read-only daily brief of their own work with a guided setup. For a longer introduction, read
 **[start-here.md](start-here.md)** for example prompts and the safety rules.
 
 For first-time orientation or unclear approval rules, load the
