@@ -203,8 +203,8 @@ Also today: 9 red with no plan · 2 overdue issues · 7 crew follow-ups ·
 4 visits completed yesterday · 1 one-time visit moved.
 
 This week (Monday): $21,300 late on 5 accounts averaging over 30 days ·
-4 renewals without a won renewal · site walks: setup gap (no matching tasks
-yet).
+4 renewals without a won renewal · audits: 18 done this quarter, 4 past
+due, 3 due this week · site walks: setup gap (no matching tasks yet).
 ```
 
 All names, figures and dates above are fictional.
