@@ -18,9 +18,8 @@ https://github.com/capsa-analytics/capsa-agent-cookbook).
 An account manager's day starts with the same question: what on my
 properties needs me today? The answer lives in many places — health changes,
 late money, renewals, crew notes, follow-ups, tasks, the schedule. Every
-company cuts these differently and names the role differently (account
-manager, garden manager, property manager). So the brief is configured, not
-fixed: setup is a short tutorial the person repeats until the preview looks
+company cuts these differently, and some use their own name for the role.
+So the brief is configured, not fixed: setup is a short tutorial the person repeats until the preview looks
 right, and the settings it produces are the whole recipe for each run.
 
 "Account manager brief" is the default name. Setup can rename it.
@@ -72,7 +71,6 @@ Topic settings:
   Site walk tasks: <category, subject text, or task schedule>
   Audit tasks: <category, subject text, or task schedule>
   Health getting worse: <overall color dropped | any health area dropped>
-  Plan for a red property: <open task or issue | open proposal | health note in N days>
   Visit scope: <one-time work only | all visits>
 Delivery: <page only | page and email to me>; page <id or path>
 Schedule: <days> at <time>; This week tab refreshes <every run | Mondays only>
@@ -106,8 +104,9 @@ and move on. Never ask for something the connector can answer.
    `capsa_get_sales_pace`, which returns the group names when there is more
    than one), what proves a site walk or audit (a task category, subject text
    or task schedule — `capsa_query_tasks_and_issues` with `options_for` lists
-   categories and schedules; call it without filters), what counts as a plan,
-   which visits to watch, and the brief's name.
+   categories and schedules; call it without filters), which visits to watch,
+   and the brief's name. Do not ask what counts as a plan for a red or yellow
+   property: Capsa already records it (see Health plans below).
 5. **Preview.** Run Part B once on live data and show the result. Report setup
    gaps as gaps, not zeros (for example: no task matches the site walk
    setting yet). Loop on steps 2–4 until the person is happy.
@@ -141,6 +140,27 @@ and move on. Never ask for something the connector can answer.
    page link.
 5. **Report.** End with which topics loaded, which failed, the page version
    and the email id.
+
+### Health plans
+
+In Capsa, each red or yellow health concern carries its own plan: a task or
+issue linked to the concern, and optionally a next step with a check-back
+date. The account manager adds these in Capsa when health changes. The brief
+reads that plan; it never decides what counts as one.
+
+- `capsa_query_property_book` returns `plan_status` on the financial and
+  relationship health of every red or yellow property: `no_linked_task` (no
+  plan), `open` (a linked task or issue is still open), a finished status such
+  as `completed` (the planned work is done; health may still be red), or
+  `unavailable` (Capsa could not confirm the linked item).
+- `capsa_get_property_health` shows one property's concern in full: what
+  caused it, the linked task or issue, the next step with its check-back
+  date, and the property's future-plans notes. Use it for the detail rows of
+  a priority.
+- Count `unavailable` as "couldn't confirm", never as no plan.
+- Other open tasks on the property are not the plan unless they are linked
+  to the concern. The brief can mention them as context ("2 open tasks on the
+  property, none linked to this concern").
 
 ## Stop rules
 
@@ -179,8 +199,9 @@ TOP PRIORITIES
 Also today: 9 red with no plan · 2 overdue issues · 7 crew follow-ups ·
 4 visits completed yesterday · 1 one-time visit moved.
 
-This week (Monday): $21,300 over 30 days late · 4 renewals without a won
-renewal · site walks: setup gap (no matching tasks yet).
+This week (Monday): $21,300 late on 5 accounts averaging over 30 days ·
+4 renewals without a won renewal · site walks: setup gap (no matching tasks
+yet).
 ```
 
 All names, figures and dates above are fictional.

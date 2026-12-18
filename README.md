@@ -340,6 +340,10 @@ Command Center notes:
 
 Property health:
 
+- `capsa_get_property_health` — one property's Financial and Relationship
+  health: causes, recent changes, concern owners, the task or issue linked to
+  each concern (its plan), the next step and check-back date, and future-plans
+  notes. Read-only.
 - `capsa_prepare_property_health_change` — review a person's Financial or
   Relationship health change for one property (property, from and to status);
   records nothing and returns a one-time `proposal_token`.

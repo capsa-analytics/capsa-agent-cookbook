@@ -11,9 +11,9 @@ Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob
 
 | Topic | Read | Default cut |
 | --- | --- | --- |
-| Health getting worse | `capsa_query_property_book` with `filters.health_changes` (`category` financial, then relationship; `from_date` yesterday, `through_date` today). Keep rows whose status got worse (`previous_status` → `status`). | Today · top priority · since yesterday |
-| Red with no plan | Red rows from `capsa_query_property_book` (financial or relationship health), then `capsa_query_tasks_and_issues` with `statuses: ["open"]` and those `property_ids` (up to 100 per call). `plan_status` on the health object shows whether a plan task is linked. | Today · top priority · any red property |
-| Past-due money | `capsa_query_property_book` rows with `ar_late_outstanding` above zero; cut by `ar_weighted_days_past_due` (or a `metric_filters` condition). | This week · top priority · over 30 days |
+| Health getting worse | `capsa_query_property_book` with `filters.health_changes` (`category` financial, then relationship; `from_date` yesterday, `through_date` today). Keep rows whose status got worse (`previous_status` → `status`). Each row's `plan_status` says whether a plan is linked yet. | Today · top priority · since yesterday |
+| Red with no plan | `capsa_query_property_book` rows where financial or relationship health is red and that health's `plan_status` is `no_linked_task`. The plan is the task or issue linked to the health concern in Capsa; see Health plans in the skill. Use `capsa_get_property_health` for the detail. | Today · top priority · any red property |
+| Past-due money | `capsa_query_property_book` rows with `ar_late_outstanding` above zero; cut by `ar_weighted_days_past_due` (or a `metric_filters` condition). The cut is an average age, not an aging bucket: label the amount as the late balance on accounts averaging over the threshold, never as money over N days late. | This week · top priority · average over 30 days late |
 | Renewals coming up | `capsa_find_renewals` with a `renewal_window` from today forward. Flag contracts whose renewal is not Won. When the result warns of possible duplicates, show each opportunity separately. | This week · top priority · within 45 days |
 
 ## Field and crews
@@ -26,7 +26,7 @@ Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob
 | Visits moved or removed | The same `capsa_list_updates` read — alerts from rules for rescheduled or removed visits. Without such a rule, show a setup gap. | Today · top priority · moved one day or more |
 | Upcoming visits | `capsa_find_upcoming_visits` with `account_owner_ids` and `lookahead_days`. For one-time work only, leave out contract visits (routine maintenance services, fixed-payment invoicing). | This week · count only · next 7 days |
 | Site walks due | `capsa_query_tasks_and_issues` matched to the chosen setting (`category`, `subject` contains, or `schedule_ids`), open and due by the end of the week. | This week · top priority · due or overdue |
-| Quarterly audits | The same read for the audit setting; properties with no completed audit this quarter. | This week · top priority · not done this quarter |
+| Quarterly audits | `capsa_query_tasks_and_issues` matched to the audit setting with `statuses: ["completed"]` and `completed.from` the first day of the quarter. Compare the property ids it returns with the property book; properties missing from it have no completed audit this quarter. Open audit tasks due this week are a separate count. | This week · top priority · not done this quarter |
 
 ## Work and follow-ups
 
