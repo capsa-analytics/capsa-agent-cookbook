@@ -126,7 +126,7 @@ and move on. Never ask for something the connector can answer.
    this order, so each run is self-contained and needs nothing else:
    - the settings block;
    - a **Topic recipes** section: first the shared rules at the top of
-     TOPICS.md (Whose work, Property ids, Dates), then, for each chosen topic, its full Read
+     TOPICS.md (Scope, Whose work, Property ids, Dates), then, for each chosen topic, its full Read
      column from TOPICS.md, copied word for word, with the person's ids,
      task matching and Whose work filter filled in and dates left relative ("first day of the
      quarter", "end of the week") so each run computes them; then the counts
@@ -135,7 +135,8 @@ and move on. Never ask for something the connector can answer.
    - Part B, plus the Health plans section when a health topic is chosen;
    - the stop rules.
    Before saving, check every chosen topic has a recipe and every recipe
-   names its tool, filters and counts. Show the person the Topic recipes
+   names its tool, filters and counts, and every read carries the person's
+   account owner id, property ids or sales rep id from the Scope rule. Show the person the Topic recipes
    section with the settings block.
 
 ### Part B — Each run
