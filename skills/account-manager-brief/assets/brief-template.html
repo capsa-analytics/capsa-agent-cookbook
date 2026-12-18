@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Account manager brief template. All names and figures are fictional. Keep the styles, header, tabs, row markup and script; replace the content each run. The page makes no network calls except the web font. -->
+<!-- Account manager brief template. All names and figures are fictional. Keep the styles, header, tabs, row markup and script; replace the content each run. Give every table cell a data-l label matching its column header so tables stay readable on phones. The page makes no network calls except the web font. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -100,9 +100,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="det" hidden>
 <p>Each went from yellow to red in this morning's financial check.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Property</th><th class="n">Late now</th><th class="n">Contract</th><th>Renews</th></tr></thead><tbody>
-<tr><td>Oak Hollow HOA</td><td class="n">$6,200</td><td class="n">$48,000</td><td>Mar 31</td></tr>
-<tr><td>Riverbend Commons</td><td class="n">$2,950</td><td class="n">$31,500</td><td>Dec 31</td></tr>
-<tr><td>Maple Ridge Office Park</td><td class="n">$1,100</td><td class="n">$18,400</td><td>Jun 30</td></tr>
+<tr><td data-l="Property">Oak Hollow HOA</td><td data-l="Late now" class="n">$6,200</td><td data-l="Contract" class="n">$48,000</td><td data-l="Renews">Mar 31</td></tr>
+<tr><td data-l="Property">Riverbend Commons</td><td data-l="Late now" class="n">$2,950</td><td data-l="Contract" class="n">$31,500</td><td data-l="Renews">Dec 31</td></tr>
+<tr><td data-l="Property">Maple Ridge Office Park</td><td data-l="Late now" class="n">$1,100</td><td data-l="Contract" class="n">$18,400</td><td data-l="Renews">Jun 30</td></tr>
 </tbody></table></div>
 <p class="ask"><b>Decision: </b>Which of these needs a call before the balance ages further?</p>
 </div></div>
@@ -110,8 +110,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="row"><button aria-expanded="false"><span class="tag c">Follow up</span><span><span class="ttl">12 proposal follow-ups are past due</span><span class="sub">$148K proposed. Two large ones share one contact.</span></span><span class="plus" aria-hidden="true">+</span></button>
 <div class="det" hidden>
 <div class="scroll"><table class="stack"><thead><tr><th>Proposal</th><th>Property</th><th class="n">Value</th><th>Was due</th></tr></thead><tbody>
-<tr><td>Entry bed renovation</td><td>Oak Hollow HOA</td><td class="n">$54,000</td><td>Nov 2</td></tr>
-<tr><td>Drainage correction</td><td>Oak Hollow HOA</td><td class="n">$38,500</td><td>Nov 4</td></tr>
+<tr><td data-l="Proposal">Entry bed renovation</td><td data-l="Property">Oak Hollow HOA</td><td data-l="Value" class="n">$54,000</td><td data-l="Was due">Nov 2</td></tr>
+<tr><td data-l="Proposal">Drainage correction</td><td data-l="Property">Oak Hollow HOA</td><td data-l="Value" class="n">$38,500</td><td data-l="Was due">Nov 4</td></tr>
 </tbody></table></div>
 <p class="foot">10 smaller ones, mostly irrigation repairs.</p>
 </div></div>
