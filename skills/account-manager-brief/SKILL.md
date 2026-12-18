@@ -126,12 +126,12 @@ and move on. Never ask for something the connector can answer.
    this order, so each run is self-contained and needs nothing else:
    - the settings block;
    - a **Topic recipes** section: for each chosen topic, its full Read
-     column from TOPICS.md, copied word for word, with the person's ids and
-     task matching filled in and dates left relative ("first day of the
+     column from TOPICS.md, copied word for word, with the person's ids,
+     task matching and Whose work filter filled in and dates left relative ("first day of the
      quarter", "end of the week") so each run computes them; then the counts
      the line shows. Do not shorten or paraphrase a recipe: a one-line summary
      loses reads (for example, the past-due read for audits);
-   - Part B;
+   - Part B, plus the Health plans section when a health topic is chosen;
    - the stop rules.
    Before saving, check every chosen topic has a recipe and every recipe
    names its tool, filters and counts. Show the person the Topic recipes

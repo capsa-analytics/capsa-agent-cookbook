@@ -10,6 +10,10 @@ the tool, how to cut it, and its default. Ids in calls are the person's own
 walks, audits, overdue tasks and issues). "Everything on my properties" leaves
 `assignee` out, which includes teammates' tasks on those properties.
 
+Every Read below stands on its own, because setup copies only the chosen
+topics into the saved brief. Keep it that way: never point a recipe at another
+row.
+
 Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/account-manager-brief/SKILL.md).
 
 ## Clients and money
@@ -17,7 +21,7 @@ Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob
 | Topic | Read | Default cut |
 | --- | --- | --- |
 | Health getting worse | `capsa_query_property_book` with `filters.health_changes` (`category` financial and/or relationship, per the setting; `from_date` yesterday, `through_date` today). Keep rows whose status got worse (`previous_status` → `status`). Each row's `plan_status` says whether a plan is linked yet. | Today · top priority · since yesterday |
-| Red with no plan | `capsa_query_property_book` rows where financial or relationship health is red and that health's `plan_status` is `no_linked_task`. The plan is the task or issue linked to the health concern in Capsa; see Health plans in the skill. Use `capsa_get_property_health` for the detail. | Today · top priority · any red property |
+| Red with no plan | `capsa_query_property_book` rows where financial or relationship health is red and that health's `plan_status` is `no_linked_task`. The plan is the task or issue linked to the health concern in Capsa; count `unavailable` as couldn't confirm, never as no plan. Use `capsa_get_property_health` for the detail. | Today · top priority · any red property |
 | Past-due money | `capsa_query_property_book` rows with `ar_late_outstanding` above zero; cut by `ar_weighted_days_past_due` (or a `metric_filters` condition). The cut is an average age, not an aging bucket: label the amount as the late balance on accounts averaging over the threshold, never as money over N days late. | This week · top priority · average over 30 days late |
 | Renewals coming up | `capsa_find_renewals` with a `renewal_window` from today forward. Flag contracts whose renewal is not Won. When the result warns of possible duplicates, show each opportunity separately. | This week · top priority · within 45 days |
 
@@ -28,10 +32,10 @@ Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob
 | What crews flagged | `capsa_query_crew_visit_notes` with `account_owner_id` and a date range. | Today · top priority · yesterday and today |
 | Crew follow-ups still open | `capsa_query_visit_note_followups` with `account_owner_id` (open and needs review by default). Oldest first. | Today · top priority · all open |
 | Recently completed work | `capsa_list_updates` (`scope: all`, `status: all`, the person's `property_ids`) — alerts from the company's work-completed automation rule. | Today · count only · completed yesterday |
-| Visits moved or removed | The same `capsa_list_updates` read — alerts from rules for rescheduled or removed visits. Without such a rule, show a setup gap. | Today · top priority · moved one day or more |
+| Visits moved or removed | `capsa_list_updates` (`scope: all`, `status: all`, the person's `property_ids`) — alerts from the company's rules for rescheduled or removed visits. Without such a rule, show a setup gap. | Today · top priority · moved one day or more |
 | Upcoming visits | `capsa_find_upcoming_visits` with `account_owner_ids` and `lookahead_days`. For one-time work only, leave out contract visits (routine maintenance services, fixed-payment invoicing). | This week · count only · next 7 days |
 | Site walks | Two `capsa_query_tasks_and_issues` reads matched to the site walk setting (`category`, `subject` contains, or `schedule_ids`): `statuses: ["completed"]` with `completed.from` the first day of the period in the cut (the month by default), and `statuses: ["open"]` with no due-date cutoff. From the open read, count past due (due before today) and due this week (today through the end of the week); open tasks due later are neither. Show done, past due and due this week together; past due is the part that can be a top priority. | This week · top priority · done this month, past due, due this week |
-| Quarterly audits | The same two reads matched to the audit setting: `statuses: ["completed"]` with `completed.from` the first day of the quarter, and `statuses: ["open"]` with no due-date cutoff. Count done, past due (due before today) and due this week (today through the end of the week). Then compare the property ids with the property book: properties with neither a completed audit this quarter nor any open audit task, whatever its due date, have no audit scheduled; show them as their own count. | This week · top priority · done this quarter, past due, due this week |
+| Quarterly audits | Two `capsa_query_tasks_and_issues` reads matched to the audit setting (`category`, `subject` contains, or `schedule_ids`): `statuses: ["completed"]` with `completed.from` the first day of the quarter, and `statuses: ["open"]` with no due-date cutoff. Count done, past due (due before today) and due this week (today through the end of the week). Then compare the property ids with the property book: properties with neither a completed audit this quarter nor any open audit task, whatever its due date, have no audit scheduled; show them as their own count. | This week · top priority · done this quarter, past due, due this week |
 
 ## Work and follow-ups
 
