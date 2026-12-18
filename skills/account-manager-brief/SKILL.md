@@ -72,7 +72,7 @@ Topic settings:
   Site walk tasks: <category, subject text, or task schedule>
   Audit tasks: <category, subject text, or task schedule>
   Health getting worse: <financial | relationship | both> (any drop: green to yellow, yellow to red, green to red)
-  Visit scope: <one-time work only | all visits>
+  Visit scope: <one-time work only (service type ids …) | all visits>
 Delivery: <page only | page and email to me>; page <id or path>
 Schedule: <days> at <time>; This week tab refreshes <every run | Mondays only>
 ```
@@ -110,10 +110,14 @@ and move on. Never ask for something the connector can answer.
    `capsa_get_sales_pace`, which returns the group names when there is more
    than one; ask which is theirs, never guess), what proves a site walk or audit (a task category, subject text
    or task schedule — `capsa_query_tasks_and_issues` with `options_for` lists
-   categories and schedules; call it without filters), which visits to watch,
+   categories and schedules; call it without filters), which visits to watch
+   (for one-time work only, list service types with
+   `capsa_list_upcoming_visit_filter_options`, propose the ones that are not
+   routine maintenance or fixed-payment contract work, and save their ids),
    and the brief's name. Do not ask what counts as a plan for a red or yellow
    property: Capsa already records it (see Health plans below).
-5. **Preview.** Run Part B once on live data and show the result. Report setup
+5. **Preview.** Run Part B once on live data and show the result, with every
+   chosen topic on both tabs whatever the refresh schedule. Report setup
    gaps as gaps, not zeros (for example: no task matches the site walk
    setting yet). Loop on steps 2–4 until the person is happy.
 6. **Delivery and schedule.** Page only, or page and an email to themselves;
