@@ -67,7 +67,7 @@ Topics:
   ...
 Topic settings:
   Sales group: <name>
-  Proposal recency: <any proposal | work-order proposals only>, minimum <amount or any>
+  Proposal recency: <any proposal | work-order proposals only>
   Site walk tasks: <category, subject text, or task schedule>
   Audit tasks: <category, subject text, or task schedule>
   Health getting worse: <overall color dropped | any health area dropped>
