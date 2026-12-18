@@ -98,6 +98,13 @@
       "description": "Start with the fixed \"what needs my attention today\" queue, broaden with a configurable metric sweep over the property book, then hand the shortlist to a follow-up, note, or renewal recipe."
     },
     {
+      "name": "account-manager-brief",
+      "type": "workflow",
+      "capability": "property_context",
+      "path": "skills/account-manager-brief/SKILL.md",
+      "description": "Set up and run a read-only daily brief of one person's properties: choose topics, cuts and settings in a guided setup, preview on live data, then deliver to a private page (and optionally an email to themselves) on a schedule."
+    },
+    {
       "name": "budget-item-change",
       "type": "workflow",
       "capability": "budget_planning",

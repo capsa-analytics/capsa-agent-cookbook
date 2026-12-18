@@ -23,6 +23,7 @@ filter values come from live Capsa tools, not this index.
 | Build a forward-looking property plan | [Property plan builder](skills/property-plan-builder/SKILL.md) |
 | Review active jobs across a book | [Job book review](skills/job-book-review/SKILL.md) |
 | Triage a property book | [Property book triage](skills/property-book-triage/SKILL.md) |
+| Set up, change or run my daily account manager brief | [Account manager brief](skills/account-manager-brief/SKILL.md) · [topics](skills/account-manager-brief/TOPICS.md) |
 | Prepare a budget item change | [Budget item change](skills/budget-item-change/SKILL.md) |
 | Prepare a price recommendation | [Price recommendation change](skills/price-recommendation-change/SKILL.md) |
 | Explain or change teammate permissions and roles | [Teammate permission management](skills/teammate-permission-management/SKILL.md) |
