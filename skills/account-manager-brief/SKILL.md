@@ -108,7 +108,7 @@ and move on. Never ask for something the connector can answer.
    person can change the period, not drop the past-due count.
 4. **Topic settings.** Only what the chosen topics need: the sales group (from
    `capsa_get_sales_pace`, which returns the group names when there is more
-   than one), what proves a site walk or audit (a task category, subject text
+   than one; ask which is theirs, never guess), what proves a site walk or audit (a task category, subject text
    or task schedule — `capsa_query_tasks_and_issues` with `options_for` lists
    categories and schedules; call it without filters), which visits to watch,
    and the brief's name. Do not ask what counts as a plan for a red or yellow
@@ -125,7 +125,8 @@ and move on. Never ask for something the connector can answer.
 7. **Save.** Build the scheduled task's instructions from four parts, in
    this order, so each run is self-contained and needs nothing else:
    - the settings block;
-   - a **Topic recipes** section: for each chosen topic, its full Read
+   - a **Topic recipes** section: first the shared rules at the top of
+     TOPICS.md (Whose work, Property ids, Dates), then, for each chosen topic, its full Read
      column from TOPICS.md, copied word for word, with the person's ids,
      task matching and Whose work filter filled in and dates left relative ("first day of the
      quarter", "end of the week") so each run computes them; then the counts

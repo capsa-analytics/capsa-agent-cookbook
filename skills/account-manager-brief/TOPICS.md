@@ -10,8 +10,16 @@ the tool, how to cut it, and its default. Ids in calls are the person's own
 walks, audits, overdue tasks and issues). "Everything on my properties" leaves
 `assignee` out, which includes teammates' tasks on those properties.
 
-Every Read below stands on its own, because setup copies only the chosen
-topics into the saved brief. Keep it that way: never point a recipe at another
+**Property ids.** When a Read needs the person's `property_ids`, take them
+from `capsa_query_property_book` with `filters.account_owner_ids`. A tool that
+caps `property_ids` (`capsa_list_updates` takes at most 100) gets them in
+batches; add the batches together.
+
+**Dates.** Use the person's timezone. "This week" runs from today through
+Sunday; months and quarters are calendar months and quarters.
+
+Setup copies the rules above and only the chosen topics into the saved
+brief, so every Read below stands on its own. Keep it that way: never point a recipe at another
 row.
 
 Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/account-manager-brief/SKILL.md).
@@ -32,10 +40,10 @@ Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob
 | What crews flagged | `capsa_query_crew_visit_notes` with `account_owner_id` and a date range. | Today · top priority · yesterday and today |
 | Crew follow-ups still open | `capsa_query_visit_note_followups` with `account_owner_id` (open and needs review by default). Oldest first. | Today · top priority · all open |
 | Recently completed work | `capsa_list_updates` (`scope: all`, `status: all`, the person's `property_ids`) — alerts from the company's work-completed automation rule. | Today · count only · completed yesterday |
-| Visits moved or removed | `capsa_list_updates` (`scope: all`, `status: all`, the person's `property_ids`) — alerts from the company's rules for rescheduled or removed visits. Without such a rule, show a setup gap. | Today · top priority · moved one day or more |
-| Upcoming visits | `capsa_find_upcoming_visits` with `account_owner_ids` and `lookahead_days`. For one-time work only, leave out contract visits (routine maintenance services, fixed-payment invoicing). | This week · count only · next 7 days |
-| Site walks | Two `capsa_query_tasks_and_issues` reads matched to the site walk setting (`category`, `subject` contains, or `schedule_ids`): `statuses: ["completed"]` with `completed.from` the first day of the period in the cut (the month by default), and `statuses: ["open"]` with no due-date cutoff. From the open read, count past due (due before today) and due this week (today through the end of the week); open tasks due later are neither. Show done, past due and due this week together; past due is the part that can be a top priority. | This week · top priority · done this month, past due, due this week |
-| Quarterly audits | Two `capsa_query_tasks_and_issues` reads matched to the audit setting (`category`, `subject` contains, or `schedule_ids`): `statuses: ["completed"]` with `completed.from` the first day of the quarter, and `statuses: ["open"]` with no due-date cutoff. Count done, past due (due before today) and due this week (today through the end of the week). Then compare the property ids with the property book: properties with neither a completed audit this quarter nor any open audit task, whatever its due date, have no audit scheduled; show them as their own count. | This week · top priority · done this quarter, past due, due this week |
+| Visits moved or removed | `capsa_list_updates` (`scope: all`, `status: all`, the person's `property_ids`) — alerts from the company's rules for rescheduled or removed visits, counted by when the alert was raised. Without such a rule, show a setup gap. | Today · top priority · moved one day or more |
+| Upcoming visits | `capsa_find_upcoming_visits` with `account_owner_ids` and `lookahead_days`. For one-time work only, leave out contract visits (routine maintenance services, fixed-payment invoicing). When the result reaches its limit, say the count may be incomplete. | This week · count only · next 7 days |
+| Site walks | Two `capsa_query_tasks_and_issues` reads matched to the site walk setting (`category`, `subject` contains, or `schedule_ids`): `statuses: ["completed"]` with `completed.from` the first day of the period in the cut (the month by default), and `statuses: ["open"]` with no due-date cutoff. From the open read, count past due (due before today) and due this week (today through the end of the week); open tasks due later are neither. Show done, past due and due this week together; past due is the part that can be a top priority. When both reads return nothing, show a setup gap (no task matches the site walk setting), not zeros. | This week · top priority · done this month, past due, due this week |
+| Quarterly audits | Two `capsa_query_tasks_and_issues` reads matched to the audit setting (`category`, `subject` contains, or `schedule_ids`): `statuses: ["completed"]` with `completed.from` the first day of the quarter, and `statuses: ["open"]` with no due-date cutoff. Count done, past due (due before today) and due this week (today through the end of the week). Then compare the property ids with the property book: properties with neither a completed audit this quarter nor any open audit task, whatever its due date, have no audit scheduled; show them as their own count. When both reads return nothing, show a setup gap (no task matches the audit setting), not every property as unscheduled. | This week · top priority · done this quarter, past due, due this week |
 
 ## Work and follow-ups
 
