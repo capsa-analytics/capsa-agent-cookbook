@@ -118,8 +118,12 @@ and move on. Never ask for something the connector can answer.
    - **My crews:** the branches and divisions they run, from
      `capsa_list_job_filter_options` (and the route manager, when they manage
      routes by name).
-   - **My team:** the account owners and sales reps they lead. Propose the
-     account owners in their branches; the person confirms the list.
+   - **My team:** the account owners and sales reps they lead. List the
+     account owners and sales reps from the filter options and propose the
+     ones in the person's branches (a `capsa_query_property_book` read with
+     one owner, the branch filter and `limit: 1` shows whether they have
+     properties there). The person confirms the list; match sales reps to
+     account owners by name.
    Ask whose work counts: everything in scope, or only work assigned to them.
    Tasks and issues report a coverage warning when Aspire assignments are
    visible only for the signed-in person; say so if it applies.
@@ -161,8 +165,8 @@ and move on. Never ask for something the connector can answer.
    - the settings block;
    - a **Topic recipes** section: first the shared rules at the top of
      TOPICS.md (Scope, Whose work, Property ids, Dates), then, for each chosen topic, its full Read
-     column from TOPICS.md, copied word for word, with the person's ids,
-     task matching and Whose work filter filled in and dates left relative ("first day of the
+     column from TOPICS.md, copied word for word, with the saved scope's ids written into
+     its filters, task matching and Whose work filter filled in and dates left relative ("first day of the
      quarter", "end of the week") so each run computes them; then the counts
      the line shows. Do not shorten or paraphrase a recipe: a one-line summary
      loses reads (for example, the past-due read for audits);
