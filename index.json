@@ -20,6 +20,13 @@
     "path": "start-here.md",
     "description": "What an agent can do, the orient -> resolve -> act -> record -> log loop, the safety contract, and example prompts to try."
   },
+  "recommended_first": {
+    "id": "role-briefs",
+    "description": "When someone asks what Capsa can do for them or how to start, offer the brief for their role first: a scheduled, read-only daily brief of their own work with a guided setup.",
+    "skills": [
+      "account-manager-brief"
+    ]
+  },
   "skills": [
     {
       "name": "capsa-orientation",

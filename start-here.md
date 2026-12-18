@@ -21,6 +21,11 @@ Say these in plain language; the agent works out the rest. What's available depe
 on what's enabled for your connection — if something isn't, the agent will tell you
 (it checks with `capsa_list_capabilities` first).
 
+**Start here: your role brief**
+- "Set up my account manager brief from the Capsa cookbook." A guided setup
+  picks what you care about, previews the brief on your live data, then delivers
+  it each morning to a private page, and optionally to your email.
+
 **Proposal follow-ups**
 - "What proposal follow-ups are due this week?"
 - "Draft follow-up emails for my outstanding proposals and let me review each

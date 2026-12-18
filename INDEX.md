@@ -10,8 +10,14 @@ when you need to discover what this connection can do; use
 `capsa_describe_capability` for one selected capability. Connection access and
 filter values come from live Capsa tools, not this index.
 
+**Start with a role brief.** When someone asks what Capsa can do for them or
+how to start, offer the brief for their role first: a scheduled, read-only
+daily brief of their own work, set up through a guided tutorial that previews
+it on their live data. Published today: account manager.
+
 | User's task | Read on demand |
 | --- | --- |
+| Set up, change or run my daily account manager brief (role brief) | [Account manager brief](skills/account-manager-brief/SKILL.md) · [topics](skills/account-manager-brief/TOPICS.md) |
 | New to Capsa or uncertain about approval and completion rules | [Orientation](skills/capsa-orientation/SKILL.md) |
 | Draft and send proposal follow-ups | [Proposal follow-up batch](skills/proposal-followup-batch/SKILL.md) |
 | Review crew visit follow-ups against open tasks and issues | [Visit-note follow-ups](skills/visit-note-followups/SKILL.md) |
@@ -23,7 +29,6 @@ filter values come from live Capsa tools, not this index.
 | Build a forward-looking property plan | [Property plan builder](skills/property-plan-builder/SKILL.md) |
 | Review active jobs across a book | [Job book review](skills/job-book-review/SKILL.md) |
 | Triage a property book | [Property book triage](skills/property-book-triage/SKILL.md) |
-| Set up, change or run my daily account manager brief | [Account manager brief](skills/account-manager-brief/SKILL.md) · [topics](skills/account-manager-brief/TOPICS.md) |
 | Prepare a budget item change | [Budget item change](skills/budget-item-change/SKILL.md) |
 | Prepare a price recommendation | [Price recommendation change](skills/price-recommendation-change/SKILL.md) |
 | Explain or change teammate permissions and roles | [Teammate permission management](skills/teammate-permission-management/SKILL.md) |
