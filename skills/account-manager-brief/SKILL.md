@@ -20,13 +20,14 @@ properties needs me today? The answer lives in many places — health changes,
 late money, renewals, crew notes, follow-ups, tasks, the schedule. Every
 company cuts these differently, and some use their own name for the role.
 So the brief is configured, not fixed: setup is a short tutorial the person repeats until the preview looks
-right, and the settings it produces are the whole recipe for each run.
+right, and the settings and topic recipes it saves are the whole recipe for
+each run.
 
 "Account manager brief" is the default name. Setup can rename it.
 
 The steps are the same whether this runs as an installed skill, a scheduled
 task, a pasted prompt, or a wrapper script. The "Configuration" section is the
-contract; persist the settings block in the scheduled task's own instructions
+contract; persist the settings block and Topic recipes in the scheduled task's own instructions
 (preferred, because the person can see and edit it), the Team specifics block
 below, or a system message.
 
@@ -50,12 +51,12 @@ For a one-off broad sweep with thresholds, use
 - **An email connector (optional).** Only when the person chose "also email
   me". The run emails the person themselves, nobody else.
 - **A scheduler (optional).** Claude desktop scheduled tasks, a cron job, or
-  any runner that can start the agent with the settings block as its prompt.
+  any runner that can start the agent with the saved instructions as its prompt.
 
 ## Configuration
 
-Setup produces one settings block. Each run needs all of it; nothing is
-remembered anywhere else.
+Setup produces one settings block and a Topic recipes section (see Save in
+Part A). Each run needs both; nothing is remembered anywhere else.
 
 ```text
 Brief name: Account manager brief
@@ -100,6 +101,11 @@ and move on. Never ask for something the connector can answer.
    watch) is a good source of defaults; it is one company's cut, not the menu.
 3. **Cuts.** For each chosen topic: when it shows (Today, This week, Both),
    whether it can be a top priority or is count only, and its threshold.
+   Say what the line will show, from the topic's default cut in TOPICS.md.
+   Recurring work shows progress and slippage together: site walks show done
+   this period, past due and due this week; quarterly audits show done this
+   quarter, past due, due this week and properties with none scheduled. The
+   person can change the period, not drop the past-due count.
 4. **Topic settings.** Only what the chosen topics need: the sales group (from
    `capsa_get_sales_pace`, which returns the group names when there is more
    than one), what proves a site walk or audit (a task category, subject text
@@ -116,13 +122,26 @@ and move on. Never ask for something the connector can answer.
    standing configuration that sends email: create it only after an explicit
    yes, and say when it can run (for example, only while the app is open and
    the computer awake).
-7. **Save.** Put the settings block into the scheduled task's instructions,
-   together with Part B and the stop rules, so each run is self-contained.
+7. **Save.** Build the scheduled task's instructions from four parts, in
+   this order, so each run is self-contained and needs nothing else:
+   - the settings block;
+   - a **Topic recipes** section: for each chosen topic, its full Read
+     column from TOPICS.md, copied word for word, with the person's ids and
+     task matching filled in and dates left relative ("first day of the
+     quarter", "end of the week") so each run computes them; then the counts
+     the line shows. Do not shorten or paraphrase a recipe: a one-line summary
+     loses reads (for example, the past-due read for audits);
+   - Part B;
+   - the stop rules.
+   Before saving, check every chosen topic has a recipe and every recipe
+   names its tool, filters and counts. Show the person the Topic recipes
+   section with the settings block.
 
 ### Part B — Each run
 
-1. **Read.** For each topic due on this run, call its tool from
-   [TOPICS.md](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/account-manager-brief/TOPICS.md)
+1. **Read.** For each topic due on this run, follow its recipe in the saved
+   Topic recipes section (during setup previews, the recipe in
+   [TOPICS.md](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/account-manager-brief/TOPICS.md))
    with the person's ids, the topic's threshold and every topic setting that
    applies (Whose work, visit scope, task matching). Topics shown only on
    This week are due only when This week refreshes; otherwise leave that tab
@@ -176,7 +195,8 @@ reads that plan; it never decides what counts as one.
   customer or teammate.
 - **No schedule without a yes.** Setup and preview are free; a recurring
   schedule needs the person's explicit approval.
-- **No hidden memory.** Settings live in the visible settings block. A
+- **No hidden memory.** Settings live in the visible settings block and Topic
+  recipes. A
   one-time override ("show me Pat's book today") applies to that run only.
 - **Facts, not guesses.** Every number comes from a tool result. Never fill a
   threshold, goal or minimum the person did not set.
@@ -212,7 +232,7 @@ All names, figures and dates above are fictional.
 ## Team specifics
 
 <!--
-  Persist the settings block here (or in the scheduled task's own
-  instructions). Keep the workflow and stop rules in sync with the cookbook;
+  Persist the settings block and Topic recipes here (or in the scheduled
+  task's own instructions). Keep the workflow and stop rules in sync with the cookbook;
   re-pull after a connector upgrade.
 -->
