@@ -70,7 +70,7 @@ Topic settings:
   Proposal recency: <any proposal | work-order proposals only>
   Site walk tasks: <category, subject text, or task schedule>
   Audit tasks: <category, subject text, or task schedule>
-  Health getting worse: <overall color dropped | any health area dropped>
+  Health getting worse: <financial | relationship | both> (any drop: green to yellow, yellow to red, green to red)
   Visit scope: <one-time work only | all visits>
 Delivery: <page only | page and email to me>; page <id or path>
 Schedule: <days> at <time>; This week tab refreshes <every run | Mondays only>
@@ -123,9 +123,12 @@ and move on. Never ask for something the connector can answer.
 
 1. **Read.** For each topic due on this run, call its tool from
    [TOPICS.md](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/account-manager-brief/TOPICS.md)
-   with the person's ids and the topic's threshold. Large reads (a full
-   property book) can return a lot: page them, and process saved results with
-   a script rather than reading them whole. Note each read that fails.
+   with the person's ids, the topic's threshold and every topic setting that
+   applies (Whose work, visit scope, task matching). Topics shown only on
+   This week are due only when This week refreshes; otherwise leave that tab
+   of the page as it was. Large reads (a full property book) can return a lot:
+   page them, and process saved results with a script rather than reading
+   them whole. Note each read that fails.
 2. **Rank.** From the topics allowed to be top priorities, pick at most three
    per tab, most urgent first: money and client risk before routine counts,
    then size, then age. Count-only topics never become priorities.

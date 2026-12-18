@@ -5,13 +5,18 @@ the tool, how to cut it, and its default. Ids in calls are the person's own
 (account owner id, sales rep contact id). Tool inputs can change; check
 `capsa_describe_tool` when a call is refused.
 
+**Whose work.** When setup chose "only work assigned to me", add
+`filters.assignee: "me"` to every `capsa_query_tasks_and_issues` read (site
+walks, audits, overdue tasks and issues). "Everything on my properties" leaves
+`assignee` out, which includes teammates' tasks on those properties.
+
 Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob/main/skills/account-manager-brief/SKILL.md).
 
 ## Clients and money
 
 | Topic | Read | Default cut |
 | --- | --- | --- |
-| Health getting worse | `capsa_query_property_book` with `filters.health_changes` (`category` financial, then relationship; `from_date` yesterday, `through_date` today). Keep rows whose status got worse (`previous_status` → `status`). Each row's `plan_status` says whether a plan is linked yet. | Today · top priority · since yesterday |
+| Health getting worse | `capsa_query_property_book` with `filters.health_changes` (`category` financial and/or relationship, per the setting; `from_date` yesterday, `through_date` today). Keep rows whose status got worse (`previous_status` → `status`). Each row's `plan_status` says whether a plan is linked yet. | Today · top priority · since yesterday |
 | Red with no plan | `capsa_query_property_book` rows where financial or relationship health is red and that health's `plan_status` is `no_linked_task`. The plan is the task or issue linked to the health concern in Capsa; see Health plans in the skill. Use `capsa_get_property_health` for the detail. | Today · top priority · any red property |
 | Past-due money | `capsa_query_property_book` rows with `ar_late_outstanding` above zero; cut by `ar_weighted_days_past_due` (or a `metric_filters` condition). The cut is an average age, not an aging bucket: label the amount as the late balance on accounts averaging over the threshold, never as money over N days late. | This week · top priority · average over 30 days late |
 | Renewals coming up | `capsa_find_renewals` with a `renewal_window` from today forward. Flag contracts whose renewal is not Won. When the result warns of possible duplicates, show each opportunity separately. | This week · top priority · within 45 days |
