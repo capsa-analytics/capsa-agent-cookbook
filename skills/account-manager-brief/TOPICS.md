@@ -37,7 +37,7 @@ Back to the [skill](https://github.com/capsa-analytics/capsa-agent-cookbook/blob
 
 | Topic | Read | Default cut |
 | --- | --- | --- |
-| Overdue tasks and issues | `capsa_query_tasks_and_issues` with `statuses: ["open"]`, `due.through` yesterday and `created.through` N days ago. Leave out proposal follow-up tasks; they belong to the next topic. When Site walks or Quarterly audits is on, leave out the tasks those topics count, so a late walk or audit shows once. | Today · top priority · late and over 7 days old |
+| Overdue tasks and issues | `capsa_query_tasks_and_issues` with `statuses: ["open"]`, `due.through` yesterday and `created.through` N days ago. Leave out the tasks another chosen topic counts, so each late item shows once: proposal follow-up tasks when Proposal follow-ups is on, and site walk or audit tasks when Site walks or Quarterly audits is on. When that topic is off, keep those tasks here. | Today · top priority · late and over 7 days old |
 | Proposal follow-ups | `capsa_find_followup_actions` with `filters.sales_rep_ids` and `statuses: ["past_due", "overdue"]`. It covers the follow-up schedule and tasks from automations that start when an opportunity enters Delivered. Do not count follow-ups by task subject. | Today · top priority · due today or overdue |
 | Proactive follow-up ideas | `capsa_get_attention_queue` for the person's book; keep the reasons that ask for a customer touch. | This week · count only |
 
